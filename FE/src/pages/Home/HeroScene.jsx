@@ -84,7 +84,8 @@ function placeholder(i, p) {
 }
 
 function loadStill(src) {
-  const tex = new THREE.TextureLoader().load(src)
+  // Crop to the plane's shape, like the fallback grid's object-fit: cover.
+  const tex = new THREE.TextureLoader().load(src, (t) => THREE.TextureUtils.cover(t, W / H))
   tex.colorSpace = THREE.SRGBColorSpace
   return tex
 }
